@@ -39,11 +39,11 @@ sudo apt-get update
 **Step 3: Install the packages.**
 ~~~
 sudo apt-get install \
-	docker-ce \
-	docker-ce-cli \
-	containerd.io \
-	docker-buildx-plugin \
-	docker-compose-plugin
+  docker-ce \
+  docker-ce-cli \
+  containerd.io \
+  docker-buildx-plugin \
+  docker-compose-plugin
 ~~~
 
 ### Shortcuts

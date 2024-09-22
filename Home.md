@@ -45,3 +45,20 @@ sudo apt-get install \
 	docker-buildx-plugin \
 	docker-compose-plugin
 ~~~
+
+### Shortcuts
+
+**Quit and stop a container running in the background.**
+~~~
+Ctrl + d
+~~~
+
+**Quit and stop a container running in the foreground.**
+~~~
+Ctrl + c
+~~~
+
+**Quit a container without stopping it.**
+~~~
+Ctrl + pq
+~~~

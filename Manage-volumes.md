@@ -1,14 +1,18 @@
-### Create a volume
+### create
+
+**Create a volume**
 ~~~
 docker volume create my-volume
 ~~~
 
-### Display detailed information on one or more volumes
+### inspect
+
+**Display detailed information on one or more volumes**
 ~~~
 docker volume inspect my-volume
 ~~~
 
-### List volumes
+### ls
 
 **List volumes**
 ~~~
@@ -20,7 +24,7 @@ docker volume ls
 docker volume ls -q
 ~~~
 
-### Remove one or more volumes
+### rm
 
 **Remove one or more volumes**
 ~~~
@@ -37,7 +41,7 @@ docker volume rm -f my-volume
 docker volume rm -f $(docker volume ls q)
 ~~~
 
-### Remove unused local volumes
+### prune
 
 **Remove unused local volumes**
 ~~~

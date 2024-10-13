@@ -1,21 +1,25 @@
-### Log in to a registry
+### login
 
-**Without username**
+**Log in to a registry without username**
 ~~~
 docker login
 ~~~
 
-**With username**
+**Log in to a registry with username**
 ~~~
 docker login -u my-username
 ~~~
 
-### Log out from a registry
+### logout
+
+**Log out from a registry**
 ~~~
 docker logout
 ~~~
 
-### Search Docker Hub for images
+### search
+
+**Search Docker Hub for images**
 ~~~
-docker search a-image
+docker search an-image
 ~~~

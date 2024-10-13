@@ -9,12 +9,12 @@ docker network create my-network
 
 **Bridge: The default network driver. If you don't specify a driver, this is the type of network you are creating. Bridge networks are commonly used when your application runs in a container that needs to communicate with other containers on the same host.**
 ~~~
-docker network create -d bridge my-network
+docker network create -d bridge my-network-bridge
 ~~~
 
 **Overlay: Overlay networks connect multiple Docker daemons together and enable Swarm services and containers to communicate across nodes. This strategy removes the need to do OS-level routing.**
 ~~~
-docker network create -d overlay my-network
+docker network create -d overlay my-network-overlay
 ~~~
 
 ### inspect

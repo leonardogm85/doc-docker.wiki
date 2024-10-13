@@ -1,16 +1,27 @@
-### Display system-wide information
+### info
+
+**Display system-wide information**
 ~~~
 docker system info
 ~~~
 
-### Show docker disk usage
+### df
+
+**Show docker disk usage**
 ~~~
 docker system df
 ~~~
 
-### Remove unused data
+### events
 
-**Prompt for confirmation**
+**Get real time events from the server**
+~~~
+docker system events
+~~~
+
+### prune
+
+**Remove unused data**
 ~~~
 docker system prune
 ~~~
@@ -28,9 +39,4 @@ docker system prune -a
 **Remove all unused images not just dangling ones, and Do not prompt for confirmation**
 ~~~
 docker system prune -af
-~~~
-
-### Get real time events from the server
-~~~
-docker system events
 ~~~

@@ -48,6 +48,9 @@ docker network rm my-network
 docker network rm -f my-network
 ~~~
 
+**Remove all networks**
+docker network rm -f $(docker network ls -q)
+
 ### prune
 
 **Remove all unused networks**

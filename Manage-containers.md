@@ -76,6 +76,25 @@ docker container run -d nginx
 docker container run -it nginx
 ~~~
 
+**Example: Attach a filesystem mount to the container (Type: bind)**
+~~~
+docker container run -it --mount type=bind,src=/opt/volume-path,dst=/my-data debian
+~~~
+
+**Example: Attach a filesystem mount to the container (Type: volume)**
+~~~
+docker container run -it --mount type=volume,src=my-volume,dst=/my-data debian
+~~~
+
+**Example: Attach a filesystem mount to the container (Read only volume)**
+~~~
+docker container run -it --mount type=bind,src=/opt/volume-path,dst=/my-data,ro debian
+~~~
+
+
+
+
+
 
 
 

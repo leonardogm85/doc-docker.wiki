@@ -66,9 +66,15 @@ docker container run \ # Create and run a new container from an image
   tar -cvf /backup/bkp-database.tar /data
 ~~~
 
+**Example: Run container in background and print container ID**
+~~~
+docker container run -d nginx
+~~~
 
-
-
+**Example: Run container in foreground (Keep STDIN open even if not attached, and Allocate a pseudo-TTY)**
+~~~
+docker container run -it nginx
+~~~
 
 
 

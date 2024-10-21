@@ -213,7 +213,7 @@ ls /var/lib/registry/docker/registry/v2/repositories/
 
 ### create
 
-**Summary**
+**Create a new container**
 ~~~
 docker container create \
   -v /source-directory-name:/destination-directory-name \ # Bind mount a volume
@@ -231,6 +231,25 @@ docker container create -v /opt/my-volume:/my-destination --name my-data centos
 docker container create -v /my-destination --name my-data centos
 ~~~
 
+### update
+
+**Update configuration of one or more containers**
+~~~
+docker container update \
+  --cpus 0.2 \ # Number of CPUs
+  --memory 64M \ # Memory limit
+  8968617c0c9a # container ID or container Name
+~~~
+
+**Example: Update number of CPUs**
+~~~
+docker container update --cpus 0.2 8968617c0c9a
+~~~
+
+**Example: Update memory limit**
+~~~
+docker container update --memory 64M 8968617c0c9a
+~~~
 
 
 

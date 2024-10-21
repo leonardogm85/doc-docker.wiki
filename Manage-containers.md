@@ -251,7 +251,11 @@ docker container update --cpus 0.2 8968617c0c9a
 docker container update --memory 64M 8968617c0c9a
 ~~~
 
+### commit
 
-
-
-
+**Create a new image from a container's changes**
+~~~
+docker container commit \
+  -m "Ubuntu with Vim and Curl" \ # Commit message
+  feff7eabe0cc # Container ID
+~~~

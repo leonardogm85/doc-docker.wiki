@@ -213,40 +213,24 @@ ls /var/lib/registry/docker/registry/v2/repositories/
 
 ### create
 
-**Create a new container**
-~~~
-docker container create \
-  -v /source-directory-name:/destination-directory-name \ # Bind mount a volume
-  --name container-name \ # Assign a name to the container
-  centos # Image name
-~~~
-
-**Example: Create a new container with source and destination volume**
+**Create a new container (With source and destination volume)**
 ~~~
 docker container create -v /opt/my-volume:/my-destination --name my-data centos
 ~~~
 
-**Example: Create a new container with only destination volume**
+**Create a new container (With only destination volume)**
 ~~~
 docker container create -v /my-destination --name my-data centos
 ~~~
 
 ### update
 
-**Update configuration of one or more containers**
-~~~
-docker container update \
-  --cpus 0.2 \ # Number of CPUs
-  --memory 64M \ # Memory limit
-  8968617c0c9a # Container ID or container Name
-~~~
-
-**Example: Update number of CPUs**
+**Update configuration of one or more containers (Number of CPUs)**
 ~~~
 docker container update --cpus 0.2 8968617c0c9a
 ~~~
 
-**Example: Update memory limit**
+**Update configuration of one or more containers (Memory limit)**
 ~~~
 docker container update --memory 64M 8968617c0c9a
 ~~~
@@ -255,7 +239,36 @@ docker container update --memory 64M 8968617c0c9a
 
 **Create a new image from a container's changes**
 ~~~
-docker container commit \
-  -m "Ubuntu with Vim and Curl" \ # Commit message
-  feff7eabe0cc # Container ID or container Name
+docker container commit -m "Ubuntu with Vim and Curl" feff7eabe0cc
 ~~~
+
+### ls
+
+**Show only running containers**
+~~~
+docker container ls
+~~~
+
+**Show all containers**
+~~~
+docker container ls -a
+~~~
+
+**Show all containers and only display container IDs**
+~~~
+docker container ls -aq
+~~~
+
+**Show running containers and only display container IDs**
+~~~
+docker container ls -q
+~~~
+
+**Filter conteiner list**
+~~~
+docker container ls -a | grep leonardogm85
+~~~
+
+
+
+

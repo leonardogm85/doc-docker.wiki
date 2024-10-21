@@ -159,8 +159,57 @@ docker container run \
   debian \ # Image name
   tar -cvf /backup/bkp-database.tar /data # Command to make backup
 ~~~
+**Example: Healthcheck**
+~~~
+# 1. Run a container with healthcheck
+docker container run \
+  -d \
+  -p 8080:80 \
+  --name=healthcheck-test \
+  --health-cmd='stat /etc/nginx/nginx.conf || exit 1' \
+  --health-interval=20s \
+  --health-retries=2 \
+  --health-timeout=3s \
+  nginx
+# 2. Verify the container (Starting up to 20 segunds) and (Healthy after 20 seconds)
+sleep 20s && docker inspect --format='{{.State.Health.Status}}' healthcheck-test
+# 3. Remover nginx config
+docker container exec healthcheck-test rm /etc/nginx/nginx.conf
+# 2. Verify the container (Unhealthy in up to 40 seconds)
+sleep 40s && docker inspect --format='{{.State.Health.Status}}' healthcheck-test
+# 4. Add nginx config
+docker container exec healthcheck-test touch /etc/nginx/nginx.conf
+# 5. Verify the container (Healthy in up to 20 seconds)
+sleep 20s && docker inspect --format='{{.State.Health.Status}}' healthcheck-test
+~~~
 
-
+**Example: Registry container**
+~~~
+# 1. Create and run a container with registry
+docker container run -d -p 5000:5000 --restart always --name registry-1 registry:2
+# 2. Create and run a container with hello-world
+docker container run -it hello-world
+# 3. Create a tag image
+docker image tag hello-world localhost:5000/hello-world:1.0
+# 4. Upload an image to a registry
+docker image push localhost:5000/hello-world:1.0
+# 5. Remove image
+docker image rm -f localhost:5000/hello-world:1.0
+# 6. Download an image from a registry
+docker image pull localhost:5000/hello-world:1.0
+# 7. Create and run a container from registry
+docker container run -it --name my-hello-world localhost:5000/hello-world:1.0
+# 8. List images from registry
+curl localhost:5000/v2/_catalog
+# 9. Paginated list images from registry
+curl localhost:5000/v2/_catalog?n=1
+# 10. List tags of a image from registry
+curl localhost:5000/v2/hello-world/tags/list
+# 11. Access registry container
+docker container exec -it registry-1 sh
+# 12. List registry repositories
+ls /var/lib/registry/docker/registry/v2/repositories/
+~~~
 
 
 

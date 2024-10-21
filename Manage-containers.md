@@ -238,7 +238,7 @@ docker container create -v /my-destination --name my-data centos
 docker container update \
   --cpus 0.2 \ # Number of CPUs
   --memory 64M \ # Memory limit
-  8968617c0c9a # container ID or container Name
+  8968617c0c9a # Container ID or container Name
 ~~~
 
 **Example: Update number of CPUs**
@@ -257,5 +257,5 @@ docker container update --memory 64M 8968617c0c9a
 ~~~
 docker container commit \
   -m "Ubuntu with Vim and Curl" \ # Commit message
-  feff7eabe0cc # Container ID
+  feff7eabe0cc # Container ID or container Name
 ~~~

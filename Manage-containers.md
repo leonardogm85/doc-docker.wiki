@@ -350,8 +350,19 @@ docker container logs 8968617c0c9a
 docker container logs -f 8968617c0c9a
 ~~~
 
+### stats
 
+**Display a live stream of container(s) resource usage statistics**
+~~~
+docker container stats 8968617c0c9a
+~~~
 
+### top
+
+**Display the running processes of a container**
+~~~
+docker container top 8968617c0c9a
+~~~
 
 
 

@@ -326,6 +326,32 @@ docker container pause 8968617c0c9a
 docker container unpause 8968617c0c9a
 ~~~
 
+### inspect
+
+**Display detailed information on one or more containers**
+~~~
+docker container inspect 8968617c0c9a
+~~~
+
+**Format output using a custom template**
+~~~
+docker container inspect --format='{{json .State.Health.Status}}' 8968617c0c9a
+~~~
+
+### logs
+
+**Fetch the logs of a container**
+~~~
+docker container logs 8968617c0c9a
+~~~
+
+**Follow log output**
+~~~
+docker container logs -f 8968617c0c9a
+~~~
+
+
+
 
 
 

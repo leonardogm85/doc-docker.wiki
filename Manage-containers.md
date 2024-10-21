@@ -150,6 +150,20 @@ docker container run \
   postgres
 ~~~
 
+**Example: Create a backup using a container**
+~~~
+docker container run \
+  -it \ # Run container in foreground
+  --mount type=volume,src=db-data,dst=/data \ # Data source
+  --mount type=bind,src=/opt/backup,dst=/backup \ # Backup destination
+  debian \ # Image name
+  tar -cvf /backup/bkp-database.tar /data # Command to make backup
+~~~
+
+
+
+
+
 
 
 

@@ -279,3 +279,53 @@ docker container exec -it 8968617c0c9a bash
 
 
 
+
+
+
+
+
+### attach
+
+**Attach local standard input, output, and error streams to a running container**
+~~~
+docker container attach 8968617c0c9a
+~~~
+
+### stop
+
+**Stop one or more running containers**
+~~~
+docker container stop 8968617c0c9a
+~~~
+
+### start
+
+**Start one or more stopped containers**
+~~~
+docker container start 8968617c0c9a
+~~~
+
+### restart
+
+**Restart one or more containers**
+~~~
+docker container restart 8968617c0c9a
+~~~
+
+### pause
+
+**Pause all processes within one or more containers**
+~~~
+docker container pause 8968617c0c9a
+~~~
+
+### unpause
+
+**Unpause all processes within one or more containers**
+~~~
+docker container unpause 8968617c0c9a
+~~~
+
+
+
+

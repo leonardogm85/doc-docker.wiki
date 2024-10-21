@@ -269,6 +269,13 @@ docker container ls -q
 docker container ls -a | grep leonardogm85
 ~~~
 
+### exec
+
+**Execute a command in a running container**
+~~~
+docker container exec -it 8968617c0c9a bash
+~~~
+
 
 
 

@@ -211,8 +211,25 @@ docker container exec -it registry-1 sh
 ls /var/lib/registry/docker/registry/v2/repositories/
 ~~~
 
+### create
 
+**Summary**
+~~~
+docker container create \
+  -v /source-directory-name:/destination-directory-name \ # Bind mount a volume
+  --name container-name \ # Assign a name to the container
+  centos # Image name
+~~~
 
+**Example: Create a new container with source and destination volume**
+~~~
+docker container create -v /opt/my-volume:/my-destination --name my-data centos
+~~~
+
+**Example: Create a new container with only destination volume**
+~~~
+docker container create -v /my-destination --name my-data centos
+~~~
 
 
 

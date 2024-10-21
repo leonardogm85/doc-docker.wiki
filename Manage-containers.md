@@ -94,8 +94,38 @@ docker container run -it --mount type=bind,src=/opt/volume-path,dst=/my-data,ro 
 
 
 
-
-
+**Example: Sharing a volume between multiple containers (volume type: data only)**
+~~~
+# 1. Directory where PostgreSQL stores the data (Container) (Volume sharing)
+/var/lib/postgresql/data
+# 2. Directory that stores the data (Host) (Volume sharing)
+mkdir /opt/my-data
+# 3. Container that stores the data (Volume sharing)
+docker container create \
+  --mount type=bind,src=/opt/my-data,dst=/var/lib/postgresql/data \
+  --name db-data \
+  debian
+# 4. Container that runs the database 1 (Volume sharing)
+docker container run \
+  -d \
+  -p 5401:5432 \
+  --volumes-from db-data \
+  -e POSTGRES_USER=docker \
+  -e POSTGRES_PASSWORD=docker \
+  -e POSTGRES_DB=docker \
+  --name data-only-1 \
+  postgres
+# 5. Container that runs the database 2 (Volume sharing)
+docker container run \
+  -d \
+  -p 5402:5432 \
+  --volumes-from db-data \
+  -e POSTGRES_USER=docker \
+  -e POSTGRES_PASSWORD=docker \
+  -e POSTGRES_DB=docker \
+  --name data-only-2 \
+  postgres
+~~~
 
 
 

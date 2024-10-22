@@ -364,5 +364,36 @@ docker container stats 8968617c0c9a
 docker container top 8968617c0c9a
 ~~~
 
+### rm
 
+**Remove one or more containers**
+~~~
+docker container rm 8968617c0c9a
+~~~
 
+**Force the removal of a running container (uses SIGKILL)**
+~~~
+docker container rm -f 8968617c0c9a
+~~~
+
+**Remove all containers**
+~~~
+docker container rm -f $(docker container ls -aq)
+~~~
+
+**Remove all running containers**
+~~~
+docker container rm -f $(docker container ls -q)
+~~~
+
+### prune
+
+**Remove all stopped containers**
+~~~
+docker container prune
+~~~
+
+**Do not prompt for confirmation**
+~~~
+docker container prune -f
+~~~

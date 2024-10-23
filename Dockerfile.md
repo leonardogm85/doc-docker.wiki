@@ -1,6 +1,6 @@
 ### Example: Stress Application
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Create a new build stage from a base image.
 FROM debian
 # Add metadata to an image.
@@ -12,10 +12,10 @@ RUN apt-get update && apt-get install -y stress && apt-get clean
 # Specify default commands.
 CMD stress --cpu 1 --vm 1 --vm-bytes 64M
 
-# 2. Create image
+# 2. Create a image
 docker image build -t my-debian:1.0.0 .
 
-# 3. Create and run container
+# 3. Create and run a container
 docker container run -d --name my-debian-1 --cpus 0.5 -m 128M my-debian:1.0.0
 
 # 4. Show logs
@@ -27,7 +27,7 @@ docker container stats my-debian-1
 
 ### Example: Apache Web Server (Exec Form)
 ~~~
-# 1. Create Deckerfile
+# 1. Create a Deckerfile
 # Create a new build stage from a base image.
 FROM debian
 # Execute build commands.
@@ -51,10 +51,10 @@ ENTRYPOINT ["/usr/sbin/apachectl"]
 # Specify default commands.
 CMD ["-D", "FOREGROUND"]
 
-# 2. Create image
+# 2. Create a image
 docker image build -t my-apache:1.0.0 .
 
-# 3. Create and run container
+# 3. Create and run a container
 docker container run -d --name my-apache-1 -p 8001:80 my-apache:1.0.0
 
 # 4. Test container
@@ -63,7 +63,7 @@ curl localhost:8001
 
 ### Example: Apache Web Server (Shell Form)
 ~~~
-# 1. Create Deckerfile
+# 1. Create a Deckerfile
 # Create a new build stage from a base image.
 FROM debian
 # Execute build commands.
@@ -85,10 +85,10 @@ EXPOSE 80
 # Specify default commands.
 CMD /usr/sbin/apachectl -D FOREGROUND
 
-# 2. Create image
+# 2. Create a image
 docker image build -t my-apache:2.0.0 .
 
-# 3. Create and run container
+# 3. Create and run a container
 docker container run -d --name my-apache-2 -p 8002:80 my-apache:2.0.0
 
 # 4. Test container
@@ -97,7 +97,7 @@ curl localhost:8002
 
 ### Example: Apache Web Server (Copy index page)
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Create a new build stage from a base image.
 FROM debian
 # Execute build commands.
@@ -125,10 +125,10 @@ CMD ["-D", "FOREGROUND"]
 # 2. Create a Html file
 echo "My Html file v1" > index.html
 
-# 3. Create image
+# 3. Create a image
 docker image build -t my-apache:3.0.0 .
 
-# 4. Create and run container
+# 4. Create and run a container
 docker container run -d --name my-apache-3 -p 8003:80 my-apache:3.0.0
 
 # 5. Test container
@@ -137,7 +137,7 @@ curl localhost:8003
 
 ### Example: Apache Web Server (Add index page)
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Create a new build stage from a base image.
 FROM debian
 # Execute build commands.
@@ -172,10 +172,10 @@ CMD ["-D", "FOREGROUND"]
 # 2. Create a Html file
 echo "My Html file v2" > index.html
 
-# 3. Create image
+# 3. Create a image
 docker image build -t my-apache:4.0.0 .
 
-# 4. Create and run container
+# 4. Create and run a container
 docker container run -d --name my-apache-4 -p 8004:80 my-apache:4.0.0
 
 # 5. Test container
@@ -184,7 +184,7 @@ curl localhost:8004
 
 ### Example: Go Application (Without Multi-Stage)
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Create a new build stage from a base image.
 FROM golang
 # Change working directory.
@@ -203,16 +203,16 @@ func main() {
   fmt.Println("My Go application v1")
 }
 
-# 3. Create image
+# 3. Create a image
 docker image build -t my-go:1.0.0 .
 
-# 4. Create and run container
+# 4. Create and run a container
 docker container run -it --name my-go-1 my-go:1.0.0
 ~~~
 
 ### Example: Go App (With Multi-Stage)
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Multi-Stage
 # Stage 1
 FROM golang AS building
@@ -232,16 +232,16 @@ func main() {
   fmt.Println("My Go application v2")
 }
 
-# 3. Create image
+# 3. Create a image
 docker image build -t my-go:2.0.0 .
 
-# 4. Create and run container
+# 4. Create and run a container
 docker container run -it --name my-go-2 my-go:2.0.0
 ~~~
 
 ### Example: Healthcheck (Apache Web Server)
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 # Healthcheck
 # Create a new build stage from a base image.
 FROM debian
@@ -286,10 +286,10 @@ CMD ["-D", "FOREGROUND"]
 # 2. Create a Html file
 echo "My Html file v3" > index.html
 
-# 3. Create image
+# 3. Create a image
 docker image build -t my-apache:5.0.0 .
 
-# 4. Create and run container
+# 4. Create and run a container
 docker container run -d --name my-apache-5 -p 8005:80 my-apache:5.0.0
 
 # 5. Test container
@@ -301,7 +301,7 @@ docker inspect --format='{{.State.Health.Status}}' test-healthcheck
 
 ### Example: Healthcheck (Nginx Web Server)
 ~~~
-# 1. Dockerfile with Healthcheck
+# 1. Create a Dockerfile
 FROM nginx
 COPY index.html /usr/share/nginx/html
 HEALTHCHECK --interval=20s --timeout=3s --retries=2 --start-period=10s CMD \
@@ -334,38 +334,185 @@ sleep 20s && docker inspect --format='{{.State.Health.Status}}' test-healthcheck
 
 ### Example: Set build-time variables
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 FROM ubuntu
 ARG MY_ARG="Default arg"
 RUN echo "Arg content: $MY_ARG" > arg-content
 CMD cat arg-content
 
-# 2. Create image
+# 2. Create a image
 docker image build -t my-arg:1.0.0 --build-arg MY_ARG="New arg" .
 
-# 3. Create container
+# 3. Create and run a container
 docker container run -it --name my-arg-1 my-arg:1.0.0
 ~~~
 
 ### Example: Alpine
 ~~~
-# 1. Create Dockerfile
+# 1. Create a Dockerfile
 FROM alpine
 ENTRYPOINT [ "echo" ]
 CMD [ "--help" ]
 
-# 2. Create image
+# 2. Create a image
 docker image build -t my-alpine:1.0.0 .
 
-# 3. Create container
+# 3. Create and run a container
 docker container run -it --name my-alpine-1 my-alpine:1.0.0
 ~~~
 
+### Example: Asp .Net Core Web Application
+~~~
+# 1. Create a Asp .Net Core Web Application
+dotnet new webapp -f net8.0 -o ExampleApplication
 
+# 2. Create a Dockerfile
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS publish
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src/
+COPY ./ ./
+RUN dotnet restore "./ExampleApplication.csproj"
+RUN dotnet build "./ExampleApplication.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/build
+RUN dotnet publish "./ExampleApplication.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/publish \
+  /p:UseAppHost=false
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+ENV ASPNETCORE_ENVIRONMENT=Development
+ENV ASPNETCORE_HTTP_PORTS=8080
+WORKDIR /app/
+COPY --from=publish /app/publish ./
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "./ExampleApplication.dll"]
 
+# 3. Create a image
+docker image build -t example-application:1.0.0 .
 
+# 4. Create a container
+docker container run \
+  -d \
+  -p 5000:8080 \
+  --name example-application-1 \
+  example-application:1.0.0
 
+# 5. Show log
+docker container logs -f example-application-1
 
+# 6. Test application
+curl localhost:5000
+~~~
 
+### Example: .Net Core Console Application
+~~~
+# 1. Create a .Net Core Console Application
+dotnet new console -f net8.0 -o ExampleService
 
+# 2. Create a Dockerfile
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS publish
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src/
+COPY ./ ./
+RUN dotnet restore "./ExampleService.csproj"
+RUN dotnet build "./ExampleService.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/build
+RUN dotnet publish "./ExampleService.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/publish \
+  /p:UseAppHost=false
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS base
+ENV DOTNET_ENVIRONMENT=Development
+WORKDIR /app/
+COPY --from=publish /app/publish ./
+USER app
+ENTRYPOINT ["dotnet", "./ExampleService.dll"]
 
+# 3. Create a image
+docker image build -t example-service:1.0.0 .
+
+# 4. Create a container
+docker container run \
+  -d \
+  --name example-service-1 \
+  example-service:1.0.0
+
+# 5. Show log
+docker container logs -f example-service-1
+~~~
+
+### Example: Angular Application
+~~~
+# 1. Create a Angular Application
+ng new web-application --style=scss --ssr=false
+
+# 2. Create a Dockerfile
+FROM node:latest as build
+WORKDIR /app/
+COPY ./ ./
+RUN npm install && npm run build
+FROM nginx:latest
+COPY --from=build /app/dist/web-application/browser/ /usr/share/nginx/html/
+
+# 3. Create a image
+docker image build -t web-application:1.0.0 .
+
+# 4. Create a container
+docker container run \
+  -d \
+  -p 4000:80 \
+  --name web-application-1 \
+  web-application:1.0.0
+
+# 5. Show log
+docker container logs -f web-application-1
+
+# 6. Test application
+curl localhost:4000
+~~~
+
+### Example: Asp .Net Core Web Application (Solution with multiple Class Libraries)
+~~~
+# 1. Create a Dockerfile
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS publish
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src/
+COPY ../ ./
+RUN dotnet restore "./CoursePlatform.Api/CoursePlatform.Api.csproj"
+RUN dotnet build "./CoursePlatform.Api/CoursePlatform.Api.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/build
+RUN dotnet publish "./CoursePlatform.Api/CoursePlatform.Api.csproj" \
+  -c $BUILD_CONFIGURATION \
+  -o /app/publish \
+  /p:UseAppHost=false
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+WORKDIR /app/
+COPY --from=publish /app/publish ./
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "./CoursePlatform.Api.dll"]
+
+# 2. Create a image
+docker image build \
+  -t course-platform:1.0.0 \
+  -f src/CoursePlatform.Api/Dockerfile \
+  .
+
+# 3. Create a container
+docker container run \
+  -d \
+  -p 8080:8080 \
+  -e ASPNETCORE_ENVIRONMENT=Development \
+  -e ASPNETCORE_HTTP_PORTS=8080 \
+  --name course-platform \
+  course-platform:1.0.0
+
+# 4. Show log
+docker container logs -f course-platform
+
+# 5. Test application
+curl localhost:8080
+~~~

@@ -1,4 +1,4 @@
-### Example: Container with Stress Application
+### Example: Stress Application
 ~~~
 # 1. Create Dockerfile
 # Create a new build stage from a base image.
@@ -25,7 +25,7 @@ docker container logs -f my-debian-1
 docker container stats my-debian-1
 ~~~
 
-### Example: Container with Apache Web Server (Exec Form)
+### Example: Apache Web Server (Exec Form)
 ~~~
 # 1. Create Deckerfile
 # Create a new build stage from a base image.
@@ -61,7 +61,7 @@ docker container run -d --name my-apache-1 -p 8001:80 my-apache:1.0.0
 curl localhost:8001
 ~~~
 
-### Example: Container with Web Server Apache (Shell Form)
+### Example: Apache Web Server (Shell Form)
 ~~~
 # 1. Create Deckerfile
 # Create a new build stage from a base image.
@@ -95,7 +95,7 @@ docker container run -d --name my-apache-2 -p 8002:80 my-apache:2.0.0
 curl localhost:8002
 ~~~
 
-### Example: Container with Apache Web Server (Copy index page)
+### Example: Apache Web Server (Copy index page)
 ~~~
 # 1. Create Dockerfile
 # Create a new build stage from a base image.
@@ -135,7 +135,7 @@ docker container run -d --name my-apache-3 -p 8003:80 my-apache:3.0.0
 curl localhost:8003
 ~~~
 
-### Example: Container with Apache Web Server (Add index page)
+### Example: Apache Web Server (Add index page)
 ~~~
 # 1. Create Dockerfile
 # Create a new build stage from a base image.
@@ -182,7 +182,7 @@ docker container run -d --name my-apache-4 -p 8004:80 my-apache:4.0.0
 curl localhost:8004
 ~~~
 
-### Example: Container with Go Application (Without Multi-Stage)
+### Example: Go Application (Without Multi-Stage)
 ~~~
 # 1. Create Dockerfile
 # Create a new build stage from a base image.
@@ -210,7 +210,7 @@ docker image build -t my-go:1.0.0 .
 docker container run -it --name my-go-1 my-go:1.0.0
 ~~~
 
-### Example: Container with Go App (With Multi-Stage)
+### Example: Go App (With Multi-Stage)
 ~~~
 # 1. Create Dockerfile
 # Multi-Stage
@@ -239,7 +239,7 @@ docker image build -t my-go:2.0.0 .
 docker container run -it --name my-go-2 my-go:2.0.0
 ~~~
 
-### Example: Container with Healthcheck (Apache Web Server)
+### Example: Healthcheck (Apache Web Server)
 ~~~
 # 1. Create Dockerfile
 # Healthcheck
@@ -299,7 +299,7 @@ curl localhost:8005
 docker inspect --format='{{.State.Health.Status}}' test-healthcheck
 ~~~
 
-### Example: Container with Healthcheck (Nginx Web Server)
+### Example: Healthcheck (Nginx Web Server)
 ~~~
 # 1. Dockerfile with Healthcheck
 FROM nginx
@@ -330,6 +330,35 @@ docker container exec test-healthcheck touch /etc/nginx/nginx.conf
 
 # 9. Verify the container (Healthy in up to 20 seconds)
 sleep 20s && docker inspect --format='{{.State.Health.Status}}' test-healthcheck
+~~~
+
+### Example: Set build-time variables
+~~~
+# 1. Create Dockerfile
+FROM ubuntu
+ARG MY_ARG="Default arg"
+RUN echo "Arg content: $MY_ARG" > arg-content
+CMD cat arg-content
+
+# 2. Create image
+docker image build -t my-arg:1.0.0 --build-arg MY_ARG="New arg" .
+
+# 3. Create container
+docker container run -it --name my-arg-1 my-arg:1.0.0
+~~~
+
+### Example: Alpine
+~~~
+# 1. Create Dockerfile
+FROM alpine
+ENTRYPOINT [ "echo" ]
+CMD [ "--help" ]
+
+# 2. Create image
+docker image build -t my-alpine:1.0.0 .
+
+# 3. Create container
+docker container run -it --name my-alpine-1 my-alpine:1.0.0
 ~~~
 
 

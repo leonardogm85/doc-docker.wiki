@@ -2,7 +2,7 @@
 
 **Deploy a new stack or update an existing stack**
 ~~~
-docker stack deploy -c docker-compose.yml my-nginx
+docker stack deploy -c docker-compose.yml my-stack
 ~~~
 
 ### ls
@@ -16,29 +16,29 @@ docker stack ls
 
 **List the tasks in the stack**
 ~~~
-docker stack ps my-nginx
+docker stack ps my-stack
 ~~~
 
 **Only display task IDs**
 ~~~
-docker stack ps -q my-nginx
+docker stack ps -q my-stack
 ~~~
 
 ### rm
 
 **Remove one or more stacks**
 ~~~
-docker stack rm my-nginx
+docker stack rm my-stack
 ~~~
 
 ### services
 
 **List the services in the stack**
 ~~~
-docker stack services my-nginx
+docker stack services my-stack
 ~~~
 
 **Only display IDs**
 ~~~
-docker stack services -q my-nginx
+docker stack services -q my-stack
 ~~~

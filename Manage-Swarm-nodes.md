@@ -74,7 +74,12 @@ docker node update --availability drain host-name
 
 **Update a node (Add or update a node label) (key=value)**
 ~~~
-docker node update --label-add culture=pt
+docker node update --label-add culture=pt host-name
+~~~
+
+**Update a node (Remove a node label if exists)**
+~~~
+docker node update --label-rm culture host-name
 ~~~
 
 ### rm

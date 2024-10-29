@@ -20,6 +20,114 @@ docker service create \ # Create a new service
 docker service create --name my-service --replicas 3 -p 8080:80 nginx
 ~~~
 
+**Example: Create services with shared volume**
+~~~
+# 1. Create the volume /webserver/
+docker volume create webserver
+# 2. Create the directory /webserver/ in /opt/ (VM01)
+mkdir -p /opt/webserver/_data/
+# 3. Create the HTML file in directory /opt/ (VM01)
+echo "My web server!" > /opt/webserver/_data/index.html
+# 4. Remove data volume /webserver/ (VM01)
+rm -r /var/lib/docker/volumes/webserver/_data/
+# 5. Create a symbolic links from /opt/ to /volumes/ (VM01)
+ln -s /opt/webserver/_data/ /var/lib/docker/volumes/webserver/
+# 6. List file in volume /webserver/ (VM01)
+ls -lha /var/lib/docker/volumes/webserver/_data
+# 7. View the HTML file contents in volume /webserver/ (VM01)
+cat /var/lib/docker/volumes/webserver/_data/index.html
+# 8. Create the service /webserver/
+docker service create \
+  --name webserver \
+  --replicas 3 \
+  -p 8080:80 \
+  --mount type=volume,src=webserver,dst=/usr/share/nginx/html \
+  nginx
+# 9. Test the service at least 3 times
+curl localhost:8080
+# 10. View the HTML file contents in volume /webserver/ (VM02 and VM03)
+cat /var/lib/docker/volumes/webserver/_data/index.html
+# 11. Remove the service /webserver/
+docker service rm /webserver/
+# 12. Install NfsServer (VM01)
+apt-get install -y nfs-server
+# 13. Open /etc/exports file in Vim (VM01)
+vim /etc/exports
+# 14. Add the command to the last line of the file (VM01)
+/opt/webserver/ *(rw,sync,subtree_check)
+# 15. Export directory /opt/webserver/ (VM01)
+exportfs -ar
+# 16. Install NfsCommon (VM02 and VM03)
+apt-get install -y nfs-common
+# 17. Show mount information for an NfsSserver (VM02 and VM03)
+showmount -e 10.20.20.101
+# 18. Mount the directory VM01:/opt/webserver (VM02 and VM03)
+mount -t nfs 10.20.20.101:/opt/webserver /var/lib/docker/volumes/webserver
+# 19. Recreate the service /webserver/
+docker service create \
+  --name webserver \
+  --replicas 3 \
+  -p 8080:80 \
+  --mount type=volume,src=webserver,dst=/usr/share/nginx/html \
+  nginx
+# 20. Test the service at least 3 times
+curl localhost:8080
+# 21. View the HTML file contents in volume /webserver/ (VM02 and VM03)
+cat /var/lib/docker/volumes/webserver/_data/index.html
+~~~
+
+**Example: Create services with shared network**
+~~~
+# 1. Create a network with driver overlay /my-nginx-network-1/
+docker network create -d overlay my-nginx-network-1
+# 2. Create the first service
+docker service create --name my-nginx-1 -p 8081:80 --network my-nginx-network-1 nginx
+# 3. Create the second service
+docker service create --name my-nginx-2 -p 8082:80 --network my-nginx-network-1 nginx
+# 4. Inspect the first service and check the networks
+docker service inspect my-nginx-1 --pretty
+# 5. Inspect the second service and check the networks
+docker service inspect my-nginx-2 --pretty
+# 6. Access the first service container (my-nginx-1)
+docker container exec -it 7f6cbfe4a594 bash
+# 7. Test the first service container (my-nginx-1)
+curl my-nginx-1
+# 8. Test the second service container (my-nginx-1)
+curl my-nginx-2
+# 9. Update the HTML file in directory /usr/share/nginx/html/ (my-nginx-1)
+echo "The first service container!" > /usr/share/nginx/html/index.html
+# 10. Test the first service container (my-nginx-1)
+curl my-nginx-1
+# 11. Test the second service container (my-nginx-1)
+curl my-nginx-2
+# 12. Create a network with driver overlay /my-nginx-network-2/
+docker network create -d overlay my-nginx-network-2
+# 13. Create the third
+docker service create --name my-nginx-3 -p 8083:80 --network my-nginx-network-2 nginx
+# 14. Test the first service container (my-nginx-1)
+curl my-nginx-1
+# 15. Test the second service container (my-nginx-1)
+curl my-nginx-2
+# 16. Test the third service container (my-nginx-1)
+curl my-nginx-3
+# 17. Add the /my-nginx-network-2/ network in /my-nginx-1/ service
+docker service update --network-add my-nginx-network-2 my-nginx-1
+# 18. Inspect the first service and check the networks
+docker service inspect my-nginx-1 --pretty
+# 19. Inspect the second service and check the networks
+docker service inspect my-nginx-2 --pretty
+# 20. Inspect the third service and check the networks
+docker service inspect my-nginx-3 --pretty
+# 21. Access the first service container (my-nginx-1)
+docker container exec -it 1d9d7cbe80e3 bash
+# 22. Test the first service container (my-nginx-1)
+curl my-nginx-1
+# 23. Test the second service container (my-nginx-1)
+curl my-nginx-2
+# 24. Test the third service container (my-nginx-1)
+curl my-nginx-3
+~~~
+
 ### update
 
 **Update a service (Add a network)**

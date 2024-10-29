@@ -195,6 +195,30 @@ docker service update --secret-rm my-secret my-service
 docker service scale my-service=10
 ~~~
 
+### inspect
+
+**Display detailed information on one or more services**
+~~~
+docker service inspect my-service
+~~~
+
+**Print the information in a human friendly format**
+~~~
+docker service inspect my-service --pretty
+~~~
+
+### logs
+
+**Fetch the logs of a service or task**
+~~~
+docker service logs my-service
+~~~
+
+**Follow log output**
+~~~
+docker service logs -f my-service
+~~~
+
 ### ls
 
 **List services**
@@ -217,30 +241,6 @@ docker service ps my-service
 **Only display task IDs**
 ~~~
 docker service ps -q my-service
-~~~
-
-### logs
-
-**Fetch the logs of a service or task**
-~~~
-docker service logs my-service
-~~~
-
-**Follow log output**
-~~~
-docker service logs -f my-service
-~~~
-
-### inspect
-
-**Display detailed information on one or more services**
-~~~
-docker service inspect my-service
-~~~
-
-**Print the information in a human friendly format**
-~~~
-docker service inspect my-service --pretty
 ~~~
 
 ### rm

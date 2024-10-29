@@ -128,6 +128,44 @@ curl my-nginx-2
 curl my-nginx-3
 ~~~
 
+**Example: Create a service with secret**
+~~~
+# 1. Create a secret from a STDIN as content /my-secret/
+echo -n "My secret" \
+  | \
+  docker secret create my-secret -
+# 2. Inspect the secret /my-secret/
+docker secret inspect my-secret
+# 3. Create a service /my-nginx/
+docker service create --name my-nginx -p 8080:80 --secret my-secret nginx
+# 4. Inspect the service /my-nginx/
+docker service inspect my-nginx
+# 5. Access the service container (my-nginx)
+docker container exec -it a1ac084f2ebd bash
+# 6. List secrets in service container (my-nginx)
+ls -lha /run/secrets
+# 7. View the secret /my-secret/ in service container (my-nginx)
+cat /run/secrets/my-secret
+# 8. Create a secret from a file as content /my-file-secret/
+echo -n "My secret" > my-file.txt \
+  & \
+  docker secret create my-file-secret my-file.txt
+# 9. Inspect the secret /my-file-secret/
+docker secret inspect my-file-secret
+# 10. Update the service /my-nginx/
+docker service update --secret-add my-file-secret my-nginx
+# 11. Inspect the service /my-nginx/
+docker service inspect my-nginx
+# 12. Access the service container (my-nginx)
+docker container exec -it 19d75da79ff7 bash
+# 13. List secrets in service container (my-nginx)
+ls -lha /run/secrets
+# 14. View the secret /my-file-secret/ in service container (my-nginx)
+cat /run/secrets/my-file-secret
+# 15. View the secret /my-secret/ in service container (my-nginx)
+cat /run/secrets/my-secret
+~~~
+
 ### update
 
 **Update a service (Add a network)**

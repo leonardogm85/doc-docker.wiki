@@ -353,16 +353,81 @@ docker service logs -f my-wp_wordpress
 http://10.20.20.101:8000
 ~~~
 
+### Example: Nginx and Visualizer
+~~~
+# 1. Create a file to deploy Nginx and Visualizer
+vim docker-compose.yml
 
+# 2. File content to deploy Nginx and Visualizer
+version: '3'
+services:
+  web:
+    image: nginx:latest
+    deploy:
+      placement:
+        constraints:
+          - node.labels.DC == UK
+      replicas: 5
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: 50M
+      restart_policy:
+        condition: on-failure
+    ports:
+      - "8080:80"
+    networks:
+      - webserver
+  visualizer:
+    image: dockersamples/visualizer:stable
+    ports:
+      - "8888:8080"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+    networks:
+      - webserver
+networks:
+  webserver:
 
+# 3. List nodes in the swarm
+docker node ls
 
+# 4. Add or update a node label (DC=UK) (VM01)
+docker node update --label-add DC=UK vm01.swarm
 
+# 5. Deploy a new stack
+docker stack deploy -c docker-compose.yml my-nv
 
+# 6. List stacks (my-nv)
+docker stack ls
 
+# 7. List the tasks in the stack
+docker stack ps my-nv
 
+# 8. Access address in browser
+http://10.20.20.101:8888
 
+# 9. List nodes in the swarm
+docker node ls
 
+# 10. Add or update a node label (DC=UK) (VM03)
+docker node update --label-add DC=UK vm03.swarm
 
+# 11. List services (my-nv_web and my-nv_visualizer)
+docker service ls
+
+# 12. Scale Visualizer services (my-nv_web)
+docker service scale my-visualizer_web=10
+
+# 13. List the tasks in the stack
+docker stack ps my-nv
+
+# 14. Access address in browser
+http://10.20.20.101:8888
+~~~
 
 
 

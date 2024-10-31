@@ -292,43 +292,66 @@ docker service ls
 docker stack ls
 ~~~
 
+### Example: WordPress and MySQL
+~~~
+# 1. Create a file to deploy WordPress and MySQL
+vim docker-compose.yml
 
+# 2. File content to deploy WordPress and MySQL
+version: '3'
+services:
+  db:
+    image: mysql:latest
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: somewordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:latest
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+volumes:
+  db_data:
 
+# 3. Deploy a new stack
+docker stack deploy -c docker-compose.yml my-wp
 
+# 4. List networks (my-wp_default)
+docker network ls
 
+# 5. List volume (my-wp_db_data)
+docker volume ls
 
+# 6. List services (my-wp_db and my-wp_wordpress)
+docker service ls
 
+# 7. List stacks (my-wp)
+docker stack ls
 
+# 8. List the tasks in the stack
+docker stack ps my-wp
 
+# 9. List the services in the stack
+docker stack services my-wp
 
+# 10. Fetch the logs of MySQL service
+docker service logs -f my-wp_db
 
+# 11. Fetch the logs of WordPress service
+docker service logs -f my-wp_wordpress
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# 12. Access address in browser
+http://10.20.20.101:8000
+~~~
 
 
 

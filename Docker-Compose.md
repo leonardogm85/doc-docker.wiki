@@ -236,8 +236,61 @@ docker service logs -f traefik_reverse-proxy
 http://10.20.20.101:8080
 ~~~
 
+### Example: Nginx
+~~~
+# 1. Create a file to deploy Nginx
+vim docker-compose.yml
 
+# 2. File content to deploy Nginx
+version: '3'
+services:
+  web:
+    image: nginx:latest
+    deploy:
+      replicas: 5
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: 50M
+      restart_policy:
+        condition: on-failure
+    ports:
+      - "8080:80"
+    networks:
+      - webserver
+networks:
+  webserver:
 
+# 3. Deploy a new stack
+docker stack deploy -c docker-compose.yml my-nginx
+
+# 4. List networks (my-nginx_webserver)
+docker network ls
+
+# 5. List services (my-nginx_web)
+docker service ls
+
+# 6. List stacks (my-nginx)
+docker stack ls
+
+# 7. List the tasks in the stack
+docker stack ps my-nginx
+
+# 8. List the services in the stack
+docker stack services my-nginx
+
+# 9. Remove stack (my-nginx)
+docker stack rm my-nginx
+
+# 10. List networks (my-nginx_webserver)
+docker network ls
+
+# 11. List services (my-nginx_web)
+docker service ls
+
+# 12. List stacks (my-nginx)
+docker stack ls
+~~~
 
 
 

@@ -549,3 +549,194 @@ http://10.20.20.101:5000
 # 8. Access address in browser (vote_result)
 http://10.20.20.101:5001
 ~~~
+
+### Giropops Monitoring
+~~~
+# Giropops Monitoring (Prometheus, Node Exporter, Alertmanager, cAdvisor and Grafana)
+
+# 1. Create a file to deploy (VM01)
+vim /root/giropops-monitoring/docker-compose.yml
+
+# 2. File content to deploy (VM01)
+version: '3'
+services:
+  prometheus:
+    image: linuxtips/prometheus_alpine
+    volumes:
+      - /root/giropops-monitoring/conf/prometheus/:/etc/prometheus/
+      - prometheus_data:/var/lib/prometheus/
+    networks:
+      - backend
+    ports:
+      - 9090:9090
+  node-exporter:
+    image: linuxtips/node-exporter_alpine
+    hostname: '{{.Node.ID}}'
+    volumes:
+      - /proc:/usr/proc
+      - /sys:/usr/sys
+      - /:/rootfs
+    deploy:
+      mode: global
+    networks:
+      - backend
+    ports:
+      - 9100:9100
+  alertmanager:
+    image: linuxtips/alertmanager_alpine
+    volumes:
+      - /root/giropops-monitoring/conf/alertmanager/:/etc/alertmanager/
+    networks:
+      - backend
+    ports:
+      - 9093:9093
+  cadvisor:
+    image: google/cadvisor
+    hostname: '{{.Node.ID}}'
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - backend
+    deploy:
+      mode: global
+    ports:
+      - 8080:8080
+  grafana:
+    image: grafana/grafana
+    depends_on:
+      - prometheus
+    env_file:
+      - grafana.config
+    networks:
+      - backend
+      - frontend
+    ports:
+      - 3000:3000
+networks:
+  frontend:
+  backend:
+volumes:
+  prometheus_data:
+
+# 3. Create Alertmanager configuration file (VM01, VM02 and VM03)
+vim /root/giropops-monitoring/conf/alertmanager/config.yml
+
+# 4. Alertmanager configuration file contents (VM01, VM02 and VM03)
+route:
+  receiver: 'slack'
+receivers:
+  - name: 'slack'
+    slack_configs:
+      - send_resolved: true
+        username: 'YOUR_USERNAME'
+        channel: '#YOUR_CHANNEL'
+        api_url: 'INCOMMING_WEBHOOK'
+
+# 5. Create Alert rules file for Prometheus (VM01)
+vim /root/giropops-monitoring/conf/prometheus/alert.rules
+
+# 6. Alert rules file contents for Prometheus (VM01)
+groups:
+- name: example
+  rules:
+  - alert: service_down
+    expr: up == 0
+    for: 2m
+    labels:
+      severity: page
+    annotations:
+      summary: "Instance {{ $labels.instance }} down"
+      description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 2 minutes."
+  - alert: high_load
+    expr: node_load1 > 0.5
+    for: 2m
+    labels:
+      severity: page
+    annotations:
+      summary: "Instance {{ $labels.instance }} under high load"
+      description: "{{ $labels.instance }} of job {{ $labels.job }} is under high load."
+
+# 7. Create Prometheus configuration file (VM01)
+vim /root/giropops-monitoring/conf/prometheus/prometheus.yml
+
+# 8. Prometheus configuration file contents (VM01)
+global:
+  scrape_interval:     10s
+  evaluation_interval: 10s
+  external_labels:
+    monitor: 'giropops-monitoring'
+rule_files:
+  - 'alert.rules'
+alerting:
+  alertmanagers:
+  - scheme: http
+    static_configs:
+    - targets:
+      - "alertmanager:9093"
+scrape_configs:
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: 'node-exporter'
+    dns_sd_configs:
+    - names:
+      - 'tasks.node-exporter'
+      type: 'A'
+      port: 9100
+  - job_name: 'cadvisor'
+    dns_sd_configs:
+    - names:
+      - 'tasks.cadvisor'
+      type: 'A'
+      port: 8080
+  - job_name: 'netdata'
+    metrics_path: '/api/v1/allmetrics'
+    params:
+      format: [prometheus]
+    honor_labels: true
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['YOUR_NETDATA_IP:19999']
+
+# 9. Create Grafana configuration file (VM01)
+vim /root/giropops-monitoring/grafana.config
+
+# 10. Grafana configuration file contents (VM01)
+GF_SECURITY_ADMIN_PASSWORD=giropops
+GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel,camptocamp-prometheus-alertmanager-datasource,vonage-status-panel
+
+# 11. Deploy a new stack (/root/giropops-monitoring/)
+docker stack deploy -c docker-compose.yml giropops
+
+# 12. List networks (giropops_frontend and giropops_frontend)
+docker network ls
+
+# 13. List volumes (giropops_prometheus_data)
+docker volume ls
+
+# 14. List services (giropops_node-exporter, giropops_alertmanager, giropops_cadvisor, giropops_grafana and giropops_prometheus)
+docker service ls
+
+# 15. Access address in browser (Prometheus)
+http://10.20.20.101:9090
+
+# 16. Access address in browser (Alertmanager)
+http://10.20.20.101:9093
+
+# 17. Access address in browser (Slack)
+SLACK_URL
+
+# 18. Access address in browser (User: admin and Password: giropops) (Grafana)
+http://10.20.20.101:3000
+
+# 19. Create a data source for Prometheus
+PROMETHEUS_URL
+
+# 20. Import a dashboard from https://grafana.com/grafana/dashboards/
+ID_DASHBOARD
+~~~

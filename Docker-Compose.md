@@ -429,7 +429,7 @@ docker stack ps my-nv
 http://10.20.20.101:8888
 ~~~
 
-### Voting App
+### Example: Voting App
 ~~~
 # VoutingApp (Python), WorkerApp (.NET), ResultApp (NodeJs), Redis, PostgreSQL and Visualizer
 

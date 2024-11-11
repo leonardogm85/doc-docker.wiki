@@ -429,6 +429,123 @@ docker stack ps my-nv
 http://10.20.20.101:8888
 ~~~
 
+### Voting App
+~~~
+# VoutingApp (Python), WorkerApp (.NET), ResultApp (NodeJs), Redis, PostgreSQL and Visualizer
 
+# 1. Create a file to deploy Voting App
+vim docker-compose.yml
 
+# 2. File content to deploy Voting App
+version: '3'
+services:
+  redis:
+    image: redis:alpine
+    ports:
+      - 6379
+    networks:
+      - frontend
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: continue
+        monitor: 60s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+  db:
+    image: postgres:9.4
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - backend
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+  vote:
+    image: dockersamples/examplevotingapp_vote:before
+    ports:
+      - 5000:80
+    networks:
+      - frontend
+    depends_on:
+      - redis
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 2
+      restart_policy:
+        condition: on-failure
+  result:
+    image: dockersamples/examplevotingapp_result:before
+    ports:
+      - 5001:80
+    networks:
+      - backend
+    depends_on:
+      - db
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+  worker:
+    image: dockersamples/examplevotingapp_worker
+    networks:
+      - frontend
+      - backend
+    deploy:
+      mode: replicated
+      replicas: 1
+      labels: [APP=VOTING]
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+        max_attempts: 3
+        window: 120s
+      placement:
+        constraints: [node.role == manager]
+  visualizer:
+    image: dockersamples/visualizer:stable
+    ports:
+      - 8080:8080
+    stop_grace_period: 1m30s
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+networks:
+  frontend:
+  backend:
+volumes:
+  db-data:
 
+# 3. Deploy a new stack
+docker stack deploy -c docker-compose.yml vote
+
+# 4. List networks (vote_frontend, vote_backend and vote_default)
+docker network ls
+
+# 5. List volumes (vote_db-data)
+docker volume ls
+
+# 6. List services (vote_redis, vote_db, vote_vote, vote_result, vote_worker e vote_visualizer)
+docker service ls
+
+# 7. Access address in browser (vote_vote)
+http://10.20.20.101:5000
+
+# 8. Access address in browser (vote_result)
+http://10.20.20.101:5001
+~~~

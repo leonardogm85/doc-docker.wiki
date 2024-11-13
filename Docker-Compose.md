@@ -550,7 +550,7 @@ http://10.20.20.101:5000
 http://10.20.20.101:5001
 ~~~
 
-### Giropops Monitoring
+### Example: Giropops Monitoring
 ~~~
 # Giropops Monitoring (Prometheus, Node Exporter, Alertmanager, cAdvisor and Grafana)
 
